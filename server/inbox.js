@@ -163,6 +163,15 @@ server.get('*', (req, res) => {
   res.send('nothing here');
 });
 
-server.listen(PORT, () => {
+const httpServer = server.listen(PORT, () => {
   console.log('Graffiti Engine 4 inbox is running on port', PORT);
 });
+
+function shutdown(signal) {
+  console.log(`\n${signal} received — shutting down Graffiti Engine 4 inbox`);
+  httpServer.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 5000).unref();
+}
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGHUP', () => shutdown('SIGHUP'));

@@ -53,6 +53,15 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+const httpServer = server.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Staging deployment server running at http://localhost:${PORT}`);
 });
+
+function shutdown(signal) {
+  console.log(`\n${signal} received — shutting down staging server`);
+  httpServer.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 5000).unref();
+}
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGHUP', () => shutdown('SIGHUP'));
