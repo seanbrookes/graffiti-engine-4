@@ -13,4 +13,8 @@ export default defineConfig({
       }
     }
   ),],
+  server: {
+    port: 4499,
+    strictPort: true,
+  },
 })
